@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roast Spotify</title>
+    <meta name="description"
+        content="A brutalist Spotify roast dashboard built with plain HTML, CSS, and JavaScript." />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./app.js"></script>
+</head>
+
+<body>
+    <div class="noise"></div>
+    <main class="shell">
+        <section class="hero panel">
+            <div class="hero-copy">
+                <p class="eyebrow">Roast Spotify / Playback Desk</p>
+                <h1>Your Spotify library, sharpened into a readable roast console.</h1>
+                <p class="lede">
+                    Plain HTML, CSS, and JavaScript wrapped around the existing FastAPI routes.
+                    Log in, load playlists, inspect track payloads, and stream a roast without
+                    touching the backend.
+                </p>
+                <div class="actions">
+                    <button class="button button-primary" id="loginButton">Connect Spotify</button>
+                    <button class="button" id="refreshButton">Reload library</button>
+                </div>
+            </div>
+
+            <aside class="status-card">
+                <div class="status-row">
+                    <span class="label">Connection</span>
+                    <span class="pill" id="connectionState">Checking</span>
+                </div>
+                <div class="status-row">
+                    <span class="label">Status note</span>
+                    <span class="value" id="statusMessage">Checking backend</span>
+                </div>
+                <div class="status-row">
+                    <span class="label">Library count</span>
+                    <span class="value" id="libraryCount">0</span>
+                </div>
+                <div class="status-row">
+                    <span class="label">Selected playlist</span>
+                    <span class="value" id="selectedPlaylist">None</span>
+                </div>
+                <div class="status-row">
+                    <span class="label">Tracks loaded</span>
+                    <span class="value" id="trackCount">0</span>
+                </div>
+                <div class="status-row">
+                    <span class="label">Track scope</span>
+                    <span class="value" id="trackScope">No playlist selected</span>
+                </div>
+            </aside>
+        </section>
+
+        <section class="grid">
+            <section class="panel column playlists-column">
+                <div class="panel-header">
+                    <h2>Playlists</h2>
+                    <p id="playlistHint">Choose one and the app will fetch the stored track payload.</p>
+                </div>
+                <div id="playlistList" class="stack"></div>
+            </section>
+
+            <section class="panel column details-column">
+                <div class="panel-header">
+                    <h2>Playlist detail</h2>
+                    <p>Song names and artist summary rendered from the current playlist.</p>
+                </div>
+                <div id="detailEmpty" class="empty-state">
+                    Pick a playlist to inspect the stored tracks.
+                </div>
+                <div id="detailView" class="detail-view hidden">
+                    <div class="detail-meta">
+                        <div>
+                            <span class="label">Playlist name</span>
+                            <strong id="detailPlaylistName">-</strong>
+                        </div>
+                        <div>
+                            <span class="label">Playlist ID</span>
+                            <strong id="detailPlaylistId">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="summary-grid">
+                        <div class="summary-box">
+                            <span class="label">Track names detected</span>
+                            <strong id="summaryTracks">0</strong>
+                        </div>
+                        <div class="summary-box">
+                            <span class="label">Artists detected</span>
+                            <strong id="summaryArtists">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="payload-block">
+                        <div class="block-head">
+                            <span class="label">Detected songs</span>
+                        </div>
+                        <div id="trackChips" class="chip-row"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel column roast-column">
+                <div class="panel-header">
+                    <h2>Roast feed</h2>
+                    <p id="roastHint">Streams the model output as plain text. No wrappers, no softening.</p>
+                </div>
+                <div class="actions roast-actions">
+                    <button class="button button-accent" id="roastButton">Generate roast</button>
+                    <button class="button" id="clearRoastButton">Clear</button>
+                </div>
+                <div id="roastOutput" class="code-block roast-output">Waiting for a playlist.</div>
+            </section>
+        </section>
+
+        <section class="panel footer-note">
+            <p>
+                The UI runs on plain HTML, CSS, and JavaScript. The proxy server forwards app routes to the
+                FastAPI backend, so no backend source changes are required.
+            </p>
+        </section>
+    </main>
+</body>
+
+</html>
